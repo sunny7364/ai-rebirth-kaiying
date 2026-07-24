@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 224 47% 9%;
+    --card-foreground: 210 40% 98%;
+    --primary: 263 70% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 12%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 263 70% 60%;
+    --accent-foreground: 210 40% 98%;
+    --border: 217 33% 20%;
+    --input: 217 33% 18%;
+    --ring: 263 70% 60%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial,
+      sans-serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(217 33% 25%);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(217 33% 35%);
+}
+
+/* Markdown content styling */
+.markdown-content h1 {
+  @apply text-xl font-bold mb-2 text-primary;
+}
+.markdown-content h2 {
+  @apply text-lg font-semibold mb-1.5 mt-3 text-primary/90;
+}
+.markdown-content h3 {
+  @apply text-base font-medium mb-1 mt-2 text-foreground/90;
+}
+.markdown-content p {
+  @apply mb-1.5 leading-relaxed;
+}
+.markdown-content ul,
+.markdown-content ol {
+  @apply ml-4 mb-1.5;
+}
+.markdown-content li {
+  @apply mb-0.5 list-disc;
+}
+.markdown-content code {
+  @apply bg-muted px-1 py-0.5 rounded text-sm;
+}
+.markdown-content pre {
+  @apply bg-muted p-3 rounded-lg overflow-x-auto my-2;
+}
+.markdown-content blockquote {
+  @apply border-l-2 border-primary/50 pl-3 my-2 text-muted-foreground italic;
+}
+.markdown-content strong {
+  @apply text-primary/90 font-semibold;
+}
+.markdown-content hr {
+  @apply border-border my-4;
+}
